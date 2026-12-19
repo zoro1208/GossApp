@@ -62,7 +62,7 @@ export const signup = async (req, res) => {
   try {
     const { fullName, email, password } = req.body;
 
-    // ❌ block if not verified
+    // block if not verified
     if (!verifiedEmails.get(email)) {
       return res.status(400).json({
         message: "Please verify OTP first",

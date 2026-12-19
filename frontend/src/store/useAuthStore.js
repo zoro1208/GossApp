@@ -126,7 +126,7 @@ export const useAuthStore = create((set, get) => ({
 
       set({
         authUser: res.data,
-        isOtpSent: false,   // reset after success
+        isOtpSent: false,   
         isVerified: false,
       });
 
@@ -134,7 +134,7 @@ export const useAuthStore = create((set, get) => ({
       get().connectSocket();
 
     } catch (error) {
-      toast.error(error.response?.data?.message || "Signup failed");
+      toast.error("Signup failed");
     } finally {
       set({ isSigningUp: false });
     }
